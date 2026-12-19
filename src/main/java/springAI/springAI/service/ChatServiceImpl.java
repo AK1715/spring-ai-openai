@@ -18,15 +18,15 @@ public class ChatServiceImpl implements ChatService {
     }
 
     @Override
-    public String chat(String query){
+    public Tut chat(String query){
 //        String prompt = "Hi groq how are you?";
 
         Prompt promt1 = new Prompt(query);
 
-        String tutorials = chatClient
+        Tut tutorials = chatClient
                 .prompt(promt1)
                 .call()
-                .content();
+                .entity(Tut.class);
 
         return tutorials;
     }

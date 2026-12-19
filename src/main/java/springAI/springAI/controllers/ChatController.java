@@ -37,7 +37,7 @@ public class ChatController {
 //    }
 
     @GetMapping("/chat")
-    public ResponseEntity<String> chat(
+    public ResponseEntity<Tut> chat(
             @RequestParam(value = "q") String q
     ){
         return ResponseEntity.ok(chatService.chat(q));
